@@ -64,6 +64,8 @@
 
 18. Staging delegation. Claude Code runs staging releases itself — preflight + staging pin, `supabase db push --dry-run`, `supabase db push`, `git push origin staging`, staging smoke scripts, and visual checks — under the explicit stop conditions of the task prompt. On any stop: no fix-forward on staging; report and wait. Prod (db push, main fast-forward, prod checks) is owner-run; Claude Code never touches prod.
 
+    Guard chaining: any command sequence that includes a guarded CLI op against prod is chained with `&&` only — never `;` — so a guard abort stops everything after it. Run the guard with an explicit op (`node scripts/preflight/guard.mjs --op=db-push`; bare `npm run preflight` cannot resolve a ref). Only cleanup that must always run (relink staging, checkout staging) may follow the chain unconditionally. Incident: S9.5-T3 Phase A (2026-12-01) — a bare guard aborted, but a read-only SELECT joined with `;` still ran against prod; its result was discarded and the lookup redone behind the guard.
+
 19. Staging release report standard. Every staging release report contains:
     1. Summary in plain English (3–5 lines): what shipped, overall PASS/FAIL, anything the owner must do next.
     2. Context: branch, SHA(s), Supabase ref, deploy URL, timestamp (WIB).
