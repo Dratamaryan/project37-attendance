@@ -841,3 +841,31 @@ branch-expected ref for remote ops.
   instances + audit 170, re-run 0 inserted, 16 present; left as mirror). Real mapping: 185/244
   attendees → 177 persons, 473 (person, month) rows upper bound. Prod: pending owner (actor id,
   preview → gate → apply). No real PII at any rung. Report: docs/sprint-9-5-task-3-verify.md.
+- S9.5-T3 PROD BACKFILL VERIFIED (2026-12-01): attendance Jan–Aug 2026 backfilled into the
+  2nd-Friday "Project Day" series (event 4f9eb395, inactive) on bftifxgdcmisasgvobuf. CC-run under
+  owner exception, phased-and-go; the only prod write was Phase B. Every prod CLI session: clean tree
+  → checkout main → link prod → guard (`node scripts/preflight/guard.mjs --op=db-push`, OK ref
+  bftifxgdcmisasgvobuf) → `supabase db query --linked` → relink staging → back to staging. Deviation:
+  the first actor lookup ran a READ ONLY select after a bare-guard abort (`;` instead of `&&`); its
+  result was discarded and the lookup redone behind the guard. Generator e03bd30 (housekeeping
+  commit: eslint ignores scripts/.local-dumps/**; gate 2108/2108, lint 0 errors, typecheck, build),
+  generator_dirty false; mapping-v2.json sha256 68129cc0…877, workbook d6daaf1f…b27. Actor
+  (checked_in_by) = owner's admin ea742388, set in t3-env.json locally, not committed.
+  Phase A PREVIEW (BEGIN READ ONLY): expected 473 / would insert 422 / already present 51; 7 instances
+  to create; Aug-14 instance 258fabd9 had 75 volunteer_checkin and 0 backfill; 0 persons deleted or
+  anonymized. Phase B APPLY (same SHAs): inserted/already present per month Jan 71/0, Feb 54/0,
+  Mar 79/0, Apr 20/0, May 74/0, Jun 61/0, Jul 58/0, Aug 5/51 → 422/51, 7 instances created
+  (Jan–Jul 18:00 WIB, 'completed', snapshot "Project Day"), all in-transaction post-asserts passed,
+  audit_log id 958 (attendance.backfill, entity event:4f9eb395, actor ea742388, 2026-12-01 14:22 WIB).
+  Phase C (read-only): PREVIEW would insert 0 for every month, already present 473; 7 new
+  instances are Fridays at 18:00 WIB, completed, created today, the only instances created today;
+  backfill 422 rows, 0 outside Jan–Aug or with checked_in_at ≠ scheduled_at, 0 other actor, 0
+  deleted/anonymized persons; Aug-14 volunteer_checkin still 75 (17:22:34–19:31:43 WIB);
+  non-backfill attendance 223 (= pre-apply); exactly 1 audit row (958); nightly-summary window
+  for today returns 0 backfill rows; Sep+ instances: 0 created today, attendance only
+  volunteer_checkin (148), series Sep/Oct completed + Nov→ cancelled unchanged. Known gaps: April
+  marks mostly blank (only 20 attended); 56 T4 attendees (no matching person) and 3 other
+  attendees were skipped (A145 soft-deleted target, A153 T3, A244 child); Sep–Nov are not in the
+  source workbook. Verification rungs (rule 17): Local ✓ verified:vitest / Staging ✓
+  verified:server-side (synthetic rehearsal, 088faf1 entry) / Prod ✓ verified:server-side (read-only
+  reconcile). No real PII in the repo, SQL or chat.
