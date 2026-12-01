@@ -823,3 +823,21 @@ branch-expected ref for remote ops.
   Verification rungs (rule 17): Local ✓ (2093/2093) / Staging ✓ (see staging entry above + owner UI
   checklist) / Prod ✓ — schema + data verified:server-side (read-only), deploy + GET + materializer
   verified:live; confirm-step copy per owner. No real PII at any rung.
+- S9.5-T3 STEP 2 STAGING REHEARSED (2026-12-01; prod pending): attendance backfill Jan–Aug 2026 for
+  the 2nd-Friday series (aed506a). scripts/s9-5/t3-backfill.ts (tsc→node, phone-util guard) renders
+  ONE transaction from scripts/s9-5/t3-backfill.template.sql + a gitignored mapping JSON + the source
+  workbook (attended = P ≥ 1, merged per person; ids only, no PII). Preflight: event row = header
+  (inactive), actor active admin, Aug-14 instance exists/non-cancelled, no stray instance in
+  Jan–Aug, persons exist and are not soft-deleted/anonymized. Inserts the 7 Jan–Jul instances at
+  18:00 WIB 'completed' (ON CONFLICT DO NOTHING), attendance with checked_in_at = scheduled_at,
+  source 'backfill', ON CONFLICT DO NOTHING; asserts inserted + already_present = expected per
+  instance; post-asserts that other attendance, pre-existing check-ins and other instances are
+  unchanged; ONE audit row attendance.backfill (none on a no-op re-run). Modes: preview (READ
+  ONLY) / dry-run (ROLLBACK) / apply. Never deletes, never creates people. Verification rungs
+  (rule 17): Local ✓ verified:vitest (tests/integration/s9-5-t3-backfill.test.ts 15/15; gate
+  2108/2108, typecheck, lint 0 errors outside gitignored local dumps) / Staging ✓ verified:server-
+  side (synthetic fixture scripts/s9-5/t3-staging-fixture.sql: Aug-14 instance 95950003…0814 + 2
+  app check-ins; [SYNTH] mapping: preview 16/15/1, dry-run rolled back, apply 16/15/1 with 7
+  instances + audit 170, re-run 0 inserted, 16 present; left as mirror). Real mapping: 185/244
+  attendees → 177 persons, 473 (person, month) rows upper bound. Prod: pending owner (actor id,
+  preview → gate → apply). No real PII at any rung. Report: docs/sprint-9-5-task-3-verify.md.
