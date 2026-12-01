@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // Transient CommonJS build output for the T2 roster-repair script
     // (compiled via scripts/tsconfig.repair.json, never committed).
     "scripts/.build/**",
+    // Gitignored local data dumps / one-off scratch scripts (may hold PII; never committed).
+    "scripts/.local-dumps/**",
   ]),
 ]);
 
