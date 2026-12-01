@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "resolveJsonModule": true,
+    "types": ["node"],
+    "outDir": "../.build/t3",
+    "rootDir": "../..",
+    "lib": ["ES2020"]
+  },
+  "files": ["t3-backfill.ts", "t3-synth.ts", "../../lib/utils/phone.ts"]
+}

@@ -1,0 +1,13 @@
+{
+  "_comment": "S9.5-T3 per-env headers for t3-backfill.ts. IDs only — no PII. prod: event + Aug-14 instance from the repo's prod data dumps (event inactive since S9.5-T2); actor (checked_in_by = owner's prod admin app_users.id) is resolved in the prod dry-run and confirmed by the owner — until then rendering for prod refuses. staging: the staging Friday series has no Aug-14 instance of its own; the rehearsal creates a synthetic one with this fixed id (scripts/s9-5/t3-staging-fixture.sql).",
+  "staging": {
+    "event": { "id": "9ae8cfb8-ba56-48da-bec3-a4242b1260c9", "name": "Project Day Staging", "event_type": "friday_monthly", "recurrence_rule": "FREQ=MONTHLY;BYDAY=2FR", "active": false },
+    "aug_instance": { "id": "95950003-0000-4000-8000-000000000814" },
+    "actor": "6a578e61-d12f-4d45-aeb4-a9b665fcb490"
+  },
+  "prod": {
+    "event": { "id": "4f9eb395-b1a2-40c2-a84c-af3970d8d26f", "name": "Project Day", "event_type": "friday_monthly", "recurrence_rule": "FREQ=MONTHLY;BYDAY=2FR", "active": false },
+    "aug_instance": { "id": "258fabd9-e5db-4f3f-a040-dc64a2616699" },
+    "actor": null
+  }
+}
